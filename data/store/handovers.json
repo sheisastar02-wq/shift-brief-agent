@@ -1,0 +1,84 @@
+{
+  "_comment": "가상 인수인계 노트. items 의 added_in_revision 으로 '이번에 새로 들어온 줄'을 객관적으로 판별합니다.",
+  "handover-1209": {
+    "doc_id": "handover-1209",
+    "doc_type": "handover",
+    "title": "12/10 야간 인수인계 (백서진 → 지원)",
+    "author": "백서진",
+    "posted_at": "2026-12-10T22:10:00+09:00",
+    "revision": 4,
+    "status": "open",
+    "scope": "store",
+    "store_id": "store-b",
+    "deadline": null,
+    "target_group": null,
+    "items": [
+      {
+        "item_id": "h1",
+        "text": "선케어 진열대 테스터 3종 소진 — 오픈 전 교체 필요",
+        "category": "선케어",
+        "done": false,
+        "added_in_revision": 4
+      },
+      {
+        "item_id": "h2",
+        "text": "스킨케어 미스트 행사 POP 2장 부족 — 행사대 옆에 보관 중",
+        "category": "스킨케어",
+        "done": false,
+        "added_in_revision": 2
+      },
+      {
+        "item_id": "h3",
+        "text": "계산대 쇼핑백 재고 1박스 남음 — 물류 신청 필요",
+        "category": "공통",
+        "done": false,
+        "added_in_revision": 1
+      },
+      {
+        "item_id": "h4",
+        "text": "창고 냉장고 온도 4도 유지 확인함",
+        "category": "공통",
+        "done": true,
+        "added_in_revision": 1
+      }
+    ],
+    "lines": [
+      "선케어 진열대 테스터 3종 소진 — 오픈 전 교체 필요",
+      "스킨케어 미스트 행사 POP 2장 부족 — 행사대 옆에 보관 중",
+      "계산대 쇼핑백 재고 1박스 남음 — 물류 신청 필요",
+      "창고 냉장고 온도 4도 유지 확인함"
+    ],
+    "links": ["https://example.invalid/handover/1209"]
+  },
+  "handover-1210": {
+    "doc_id": "handover-1210",
+    "doc_type": "handover",
+    "title": "12/11 오픈 준비 체크 (남도현 → 지원)",
+    "author": "남도현",
+    "posted_at": "2026-12-11T07:05:00+09:00",
+    "revision": 2,
+    "status": "open",
+    "scope": "store",
+    "store_id": "store-b",
+    "deadline": null,
+    "target_group": null,
+    "items": [
+      {
+        "item_id": "i1",
+        "text": "에어컨 필터 청소 완료",
+        "category": "공통",
+        "done": true,
+        "added_in_revision": 1
+      },
+      {
+        "item_id": "i2",
+        "text": "음료 냉장고 채움 완료",
+        "category": "공통",
+        "done": true,
+        "added_in_revision": 1
+      }
+    ],
+    "lines": ["에어컨 필터 청소 완료", "음료 냉장고 채움 완료"],
+    "links": ["https://example.invalid/handover/1210"]
+  }
+}

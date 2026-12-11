@@ -1,0 +1,21 @@
+# --- 비밀 ---
+.env
+*.key
+secrets/
+# 검사용 실제 회사명·인명 목록(공개 저장소에 남기지 않음)
+tests/.privacy_terms.txt
+# --- 파이썬 ---
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+# --- 실행 산출물 (필요하면 커밋) ---
+outputs/*/
+!outputs/.gitkeep
+traces/*.jsonl
+drafts/
+# --- OS ---
+.DS_Store

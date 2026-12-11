@@ -1,0 +1,24 @@
+{
+  "_comment": "전부 가상 데이터입니다. 실제 회사·매장·직원·수치와 무관하며, 예시 링크는 example.invalid 도메인만 사용합니다.",
+  "store": {
+    "store_id": "store-b",
+    "name": "가상 스토어 B지점",
+    "region": "가상구",
+    "hours": { "open": "10:00", "close": "19:00" },
+    "timezone": "Asia/Seoul"
+  },
+  "people": {
+    "manager": { "name": "고은결", "role": "점장" },
+    "senior": { "name": "남도현", "role": "선임" },
+    "peer": { "name": "백서진", "role": "동료" },
+    "me": { "name": "지원", "role": "판매 직원" }
+  },
+  "channels": {
+    "notice": "전사 공지 게시판",
+    "handover": "지점 인수인계 노트",
+    "shift": "근무표",
+    "weather": "가상 기상 피드",
+    "delivery": "물류 알림",
+    "store_talk": "매장 단톡방"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "event_id": "evt-2026-12-11-004",
+  "received_at": "2026-12-11T07:12:00+09:00",
+  "source": "weather-feed",
+  "kind": "weather",
+  "ref": { "doc_id": "weather-2026-12-11", "revision": 1 },
+  "related": ["delivery-2026-12-11"],
+  "hint": "오후 강수 예보와 물류 지연 알림이 함께 들어왔습니다."
+}

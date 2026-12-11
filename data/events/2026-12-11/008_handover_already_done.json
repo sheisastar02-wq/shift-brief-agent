@@ -1,0 +1,9 @@
+{
+  "event_id": "evt-2026-12-11-008",
+  "received_at": "2026-12-11T08:09:00+09:00",
+  "source": "handover-note",
+  "kind": "handover",
+  "ref": { "doc_id": "handover-1210", "revision": 2 },
+  "related": [],
+  "hint": "오픈 준비 체크 노트가 갱신되었습니다."
+}

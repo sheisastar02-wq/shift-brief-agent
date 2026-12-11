@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>출근 전 3분 — 실행 기록(trace) 뷰어</title>
+<style>
+  :root {
+    --bg: #0f1216; --panel: #171c22; --line: #26303a; --text: #e8edf2; --muted: #93a1b1;
+    --today: #56d364; --week: #d2a8ff; --info: #79c0ff; --silence: #8b949e; --warn: #f0883e; --bad: #f85149;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.55 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif; }
+  header { padding: 22px 26px 12px; border-bottom: 1px solid var(--line); }
+  h1 { margin: 0 0 6px; font-size: 19px; letter-spacing: -.2px; }
+  .sub { color: var(--muted); font-size: 12.5px; }
+  .wrap { padding: 18px 26px 40px; }
+  .drop { border: 1.5px dashed var(--line); border-radius: 12px; padding: 20px; text-align: center; color: var(--muted); }
+  .drop.hover { border-color: var(--today); color: var(--today); }
+  .chips { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 6px; }
+  .chip { padding: 5px 11px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel); color: var(--muted); font-size: 12px; cursor: pointer; }
+  .chip.on { border-color: var(--today); color: var(--text); }
+  .stat { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 20px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; min-width: 104px; }
+  .card b { display: block; font-size: 19px; }
+  .card span { color: var(--muted); font-size: 11.5px; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { color: var(--muted); font-weight: 600; font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+  td.mono, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+  .b { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; border: 1px solid; }
+  .b.today { color: var(--today); border-color: var(--today); }
+  .b.this_week { color: var(--week); border-color: var(--week); }
+  .b.info { color: var(--info); border-color: var(--info); }
+  .b.silence, .b.deferred { color: var(--silence); border-color: var(--silence); }
+  .b.approve, .b.pending { color: var(--warn); border-color: var(--warn); }
+  .b.reject, .b.error, .b.fallback { color: var(--bad); border-color: var(--bad); }
+  details { margin-top: 6px; }
+  summary { cursor: pointer; color: var(--muted); font-size: 12px; }
+  pre { background: #0b0e12; border: 1px solid var(--line); border-radius: 8px; padding: 10px; overflow: auto; font-size: 11.5px; }
+  .empty { color: var(--muted); padding: 26px 0; }
+  .legend { color: var(--muted); font-size: 12px; margin-top: 10px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>출근 전 3분 — 실행 기록(trace) 뷰어</h1>
+  <div class="sub">traces/*.jsonl 파일을 열면 판단 한 줄씩 보여줍니다. 파일은 브라우저 밖으로 나가지 않습니다.</div>
+</header>
+<div class="wrap">
+  <div class="drop" id="drop">
+    <input type="file" id="file" accept=".jsonl,.json,application/json" />
+    <div style="margin-top:10px">JSONL 파일을 여기로 끌어다 놓거나 위에서 선택하세요. (예: <span class="mono">traces/e2e-1-briefing.jsonl</span>)</div>
+  </div>
+
+  <div class="stat" id="stats"></div>
+
+  <div class="chips" id="gateChips"></div>
+  <div class="chips" id="decidedChips"></div>
+
+  <div id="out" class="empty">기록을 불러오면 여기에 표시됩니다.</div>
+  <div class="legend">
+    gate: change(변화 감지) → silence(침묵) → relevance(관련성·우선순위) → classify(선정) → approval(승인)<br />
+    decided: today / this_week / info(카드) · silence(침묵) · deferred(보류) · approve / reject(승인 관문)
+  </div>
+</div>
+<script>
+const state = { rows: [], gate: "all", decided: "all" };
+const $ = (id) => document.getElementById(id);
+
+function readFile(file) {
+  const reader = new FileReader();
+  reader.onload = () => {
+    const rows = String(reader.result).split("\n").filter((l) => l.trim()).map((l) => {
+      try { return JSON.parse(l); } catch (e) { return null; }
+    }).filter(Boolean);
+    state.rows = rows;
+    state.gate = "all"; state.decided = "all";
+    render();
+  };
+  reader.readAsText(file, "utf-8");
+}
+
+$("file").addEventListener("change", (e) => { if (e.target.files[0]) readFile(e.target.files[0]); });
+const drop = $("drop");
+["dragover", "dragenter"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.add("hover"); }));
+["dragleave", "drop"].forEach((ev) => drop.addEventListener(ev, (e) => { e.preventDefault(); drop.classList.remove("hover"); }));
+drop.addEventListener("drop", (e) => { const f = e.dataTransfer.files[0]; if (f) readFile(f); });
+
+function counts(rows, key) {
+  return rows.reduce((acc, r) => { const v = r[key] || "-"; acc[v] = (acc[v] || 0) + 1; return acc; }, {});
+}
+
+function chipRow(container, values, active, onPick) {
+  container.innerHTML = "";
+  const all = document.createElement("button");
+  all.className = "chip" + (active === "all" ? " on" : "");
+  all.textContent = "전체";
+  all.onclick = () => onPick("all");
+  container.appendChild(all);
+  Object.entries(values).sort().forEach(([v, n]) => {
+    const b = document.createElement("button");
+    b.className = "chip" + (active === v ? " on" : "");
+    b.textContent = `${v} (${n})`;
+    b.onclick = () => onPick(v);
+    container.appendChild(b);
+  });
+}
+
+function render() {
+  const rows = state.rows;
+  const stat = $("stats");
+  stat.innerHTML = "";
+  const add = (label, value) => {
+    const d = document.createElement("div");
+    d.className = "card";
+    d.innerHTML = `<b>${value}</b><span>${label}</span>`;
+    stat.appendChild(d);
+  };
+  add("판단 기록", rows.length);
+  add("오늘 처리", rows.filter((r) => r.decided === "today").length);
+  add("침묵", rows.filter((r) => r.decided === "silence").length);
+  add("승인 요청", rows.filter((r) => r.gate === "approval" && r.decided === "pending").length);
+  add("거절", rows.filter((r) => r.decided === "reject").length);
+  add("도구 호출", rows.reduce((n, r) => n + (r.tool_calls || []).length, 0));
+
+  chipRow($("gateChips"), counts(rows, "gate"), state.gate, (v) => { state.gate = v; render(); });
+  chipRow($("decidedChips"), counts(rows, "decided"), state.decided, (v) => { state.decided = v; render(); });
+
+  const filtered = rows.filter((r) =>
+    (state.gate === "all" || r.gate === state.gate) &&
+    (state.decided === "all" || r.decided === state.decided));
+
+  const out = $("out");
+  if (!filtered.length) { out.className = "empty"; out.textContent = "조건에 맞는 기록이 없습니다."; return; }
+  out.className = "";
+  const table = document.createElement("table");
+  table.innerHTML = `<thead><tr><th>시각</th><th>이벤트</th><th>단계</th><th>판단</th><th>근거·도구</th></tr></thead>`;
+  const tbody = document.createElement("tbody");
+  filtered.forEach((r) => {
+    const tr = document.createElement("tr");
+    const time = (r.ts || "").slice(11, 19);
+    const decided = String(r.decided || "-");
+    const cls = decided.replace(/[^a-z_]/g, "");
+    const evidence = (r.evidence || []).map((e) => `<div class="mono">${e}</div>`).join("");
+    const tools = (r.tool_calls || []).map((t) => `<div class="mono" style="color:var(--muted)">${t}</div>`).join("");
+    const ext = r.external_action
+      ? `<div class="b ${r.external_action.approval || "pending"}">외부 행동: ${r.external_action.type} · ${r.external_action.approval}</div>`
+      : "";
+    tr.innerHTML = `
+      <td class="mono">${time}</td>
+      <td class="mono">${r.event_id || "-"}</td>
+      <td><span class="b info">${r.gate}</span></td>
+      <td><span class="b ${cls}">${decided}</span></td>
+      <td>${r.reason || ""}${evidence}${tools}${ext}
+        <details><summary>원본</summary><pre>${JSON.stringify(r, null, 2)}</pre></details>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+  table.appendChild(tbody);
+  out.innerHTML = "";
+  out.appendChild(table);
+}
+</script>
+</body>
+</html>

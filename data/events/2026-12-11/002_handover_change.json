@@ -1,0 +1,9 @@
+{
+  "event_id": "evt-2026-12-11-002",
+  "received_at": "2026-12-11T08:07:00+09:00",
+  "source": "handover-note",
+  "kind": "handover",
+  "ref": { "doc_id": "handover-1209", "revision": 4 },
+  "related": [],
+  "hint": "어젯밤 인수인계 노트가 수정되었습니다(새 줄 1개)."
+}

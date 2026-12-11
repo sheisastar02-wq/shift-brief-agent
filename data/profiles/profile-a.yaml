@@ -1,0 +1,31 @@
+# 가상 인물 프로필 A — "간결 모드"
+# 같은 이벤트로 profile-b.yaml 과 결과를 비교합니다. 바꾼 값은 preferences.briefing_style 과
+# user.categories 두 곳뿐이고, history 는 동일합니다.
+version: "A — 간결(체크리스트 3건)"
+user:
+  name: "지원"
+  role: "판매 직원"
+  store_id: "store-b"
+  store_name: "가상 스토어 B지점"
+  day_status: "근무"
+  categories: ["스킨케어", "선케어"]
+goals:
+  - "오픈 전에 내가 오늘 처리할 일만 3분 안에 파악한다"
+  - "공지 누락으로 나중에 지적받는 일을 없앤다"
+preferences:
+  briefing_style:
+    max_items: 3
+    detail: "간결"
+    include_quotes: false
+  notify_before_minutes: 60
+  do_not_interrupt_day_status: ["휴무", "연차"]
+  external_actions: "초안까지만 작성하고 게시는 승인 후"
+history:
+  last_briefing_at: "2026-12-10T08:30:00+09:00"
+  alerted_ids: ["notice-1275", "notice-1288"]
+  resolved_ids: ["handover-1208"]
+  seen_revisions:
+    notice-1290: 2
+    notice-1302: 1
+    handover-1209: 3
+    handover-1210: 1

@@ -1,0 +1,278 @@
+{
+  "run_id": "e2e-1-briefing",
+  "generated_at": "2026-12-11T08:30:00+09:00",
+  "profile": {
+    "file": "A — 간결(체크리스트 3건)",
+    "max_items": 3,
+    "detail": "간결",
+    "include_quotes": false,
+    "categories": [
+      "스킨케어",
+      "선케어"
+    ],
+    "day_status": "근무"
+  },
+  "briefing_time": "08:30",
+  "shift": {
+    "person": "지원",
+    "role": "판매 직원",
+    "start": "09:30",
+    "end": "18:30",
+    "changed_from": {
+      "start": "10:00",
+      "end": "19:00"
+    },
+    "change_reason": "오전 재고 실사 인원 보강"
+  },
+  "judge": "llm",
+  "model": "gemini-3.5-flash-lite",
+  "summary": {
+    "items": 5,
+    "selected": 3,
+    "deferred": 2,
+    "silenced": 4,
+    "approvals": 1,
+    "trace_records": {
+      "total": 31
+    }
+  },
+  "items": [
+    {
+      "event_id": "evt-2026-12-11-003",
+      "doc_id": "shift-2026-12-11",
+      "doc_type": "shift",
+      "title": "12/11(금) 근무표",
+      "decision": "today",
+      "priority": 2,
+      "reason": "오전 재고 실사 인원 보강으로 출근 시간이 09:30으로 변경되었으므로 시프트 확인이 필요합니다.",
+      "evidence": [
+        {
+          "doc_id": "shift-2026-12-11",
+          "lines": "1"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "llm",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "변경 된 09:30 출근 시간 준수하여 매장 입실"
+      ],
+      "judged_by": "llm",
+      "urgency": 70,
+      "status": "selected",
+      "selection_note": ""
+    },
+    {
+      "event_id": "evt-2026-12-11-004",
+      "doc_id": "weather-2026-12-11",
+      "doc_type": "weather",
+      "title": "12/11 가상구 날씨",
+      "decision": "today",
+      "priority": 4,
+      "reason": "오후 15시부터 강수 예보가 있어 퇴근길 및 외부 이동 시 유의해야 합니다.",
+      "evidence": [
+        {
+          "doc_id": "weather-2026-12-11",
+          "lines": "2-4"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "llm",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "오후 강수 예보에 따른 퇴근 시간 안전 점검"
+      ],
+      "judged_by": "llm",
+      "urgency": 30,
+      "status": "deferred",
+      "selection_note": "표시 한도 3건 초과 — 간결 모드"
+    },
+    {
+      "event_id": "evt-2026-12-11-007",
+      "doc_id": "notice-1298",
+      "doc_type": "notice",
+      "title": "[교육] 1월 신규 입사자 온보딩 교육 안내",
+      "decision": "info",
+      "priority": 5,
+      "reason": "1월 신규 입사자 온보딩 교육 안내로 마감이 2027년 1월로 여유가 있습니다.",
+      "evidence": [
+        {
+          "doc_id": "notice-1298",
+          "lines": "1-3"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "llm",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "교육 일정 참고"
+      ],
+      "judged_by": "llm",
+      "urgency": 20,
+      "status": "deferred",
+      "selection_note": "표시 한도 3건 초과 — 간결 모드"
+    },
+    {
+      "event_id": "evt-2026-12-11-001",
+      "doc_id": "notice-1302",
+      "doc_type": "notice",
+      "title": "[긴급] 매장 PC 원격지원 프로그램 삭제 요청",
+      "decision": "today",
+      "priority": 1,
+      "reason": "매장 PC 보안 프로그램 삭제 및 인증샷 회신 마감이 48시간 이내이므로 오늘 처리해야 합니다.",
+      "evidence": [
+        {
+          "doc_id": "notice-1302",
+          "lines": "3-5"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "llm",
+      "quotes": [],
+      "needs_external_action": true,
+      "external_kind": "notice_post",
+      "external_target": "매장 단톡방",
+      "action_steps": [
+        "매장 PC에서 대상 원격지원 프로그램 삭제",
+        "제어판 프로그램 제거 화면 인증샷 촬영",
+        "매장 공지 댓글 또는 단톡방에 인증샷 회신"
+      ],
+      "judged_by": "llm",
+      "urgency": 90,
+      "status": "selected",
+      "selection_note": ""
+    },
+    {
+      "event_id": "evt-2026-12-11-002",
+      "doc_id": "handover-1209",
+      "doc_type": "handover",
+      "title": "12/10 야간 인수인계 (백서진 → 지원)",
+      "decision": "today",
+      "priority": 2,
+      "reason": "내 담당 카테고리(선케어, 스킨케어)인 인수인계 미완료 항목들이 오픈 전 처리 필요 대상입니다.",
+      "evidence": [
+        {
+          "doc_id": "handover-1209",
+          "lines": "1-2"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "llm",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "선케어 진열대 테스터 3종 교체",
+        "스킨케어 미스트 행사 POP 2장 행사대 옆에 설치 보충"
+      ],
+      "judged_by": "llm",
+      "urgency": 40,
+      "status": "selected",
+      "selection_note": ""
+    }
+  ],
+  "deferred": [
+    {
+      "event_id": "evt-2026-12-11-004",
+      "doc_id": "weather-2026-12-11",
+      "doc_type": "weather",
+      "title": "12/11 가상구 날씨",
+      "decision": "today",
+      "priority": 4,
+      "reason": "오후 15시부터 강수 예보가 있어 퇴근길 및 외부 이동 시 유의해야 합니다.",
+      "evidence": [
+        {
+          "doc_id": "weather-2026-12-11",
+          "lines": "2-4"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "llm",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "오후 강수 예보에 따른 퇴근 시간 안전 점검"
+      ],
+      "judged_by": "llm",
+      "urgency": 30,
+      "status": "deferred",
+      "selection_note": "표시 한도 3건 초과 — 간결 모드"
+    },
+    {
+      "event_id": "evt-2026-12-11-007",
+      "doc_id": "notice-1298",
+      "doc_type": "notice",
+      "title": "[교육] 1월 신규 입사자 온보딩 교육 안내",
+      "decision": "info",
+      "priority": 5,
+      "reason": "1월 신규 입사자 온보딩 교육 안내로 마감이 2027년 1월로 여유가 있습니다.",
+      "evidence": [
+        {
+          "doc_id": "notice-1298",
+          "lines": "1-3"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "llm",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "교육 일정 참고"
+      ],
+      "judged_by": "llm",
+      "urgency": 20,
+      "status": "deferred",
+      "selection_note": "표시 한도 3건 초과 — 간결 모드"
+    }
+  ],
+  "silences": [
+    {
+      "event_id": "evt-2026-12-11-005",
+      "doc_id": "notice-1301",
+      "gate": "silence",
+      "reason": "중복 — notice-1275 와 같은 내용의 재공지(앞머리 꼬리표·공백 제외 후 동일). 이미 notice-1275 로 알림"
+    },
+    {
+      "event_id": "evt-2026-12-11-006",
+      "doc_id": "notice-1299",
+      "gate": "silence",
+      "reason": "다른 지점 문서 — store-c 대상(내 지점 store-b)"
+    },
+    {
+      "event_id": "evt-2026-12-11-008",
+      "doc_id": "handover-1210",
+      "gate": "silence",
+      "reason": "완료 — 인수인계 항목 2건이 모두 체크됨"
+    },
+    {
+      "event_id": "evt-2026-12-11-009",
+      "doc_id": "notice-1290",
+      "gate": "change",
+      "reason": "변화 없음 — notice-1290 rev2 는 이미 확인한 리비전(rev2)이고 원문도 rev2 그대로"
+    }
+  ],
+  "approvals": {
+    "notice-1302": {
+      "status": "approved",
+      "doc_id": "notice-1302",
+      "path": "outputs/e2e-1-briefing/drafts/notice-1302--가상-스토어-B지점-매장-PC-보안-프로그램-삭제-요청.md",
+      "channel": "매장 단톡방",
+      "title": "[가상 스토어 B지점] 매장 PC 보안 프로그램 삭제 요청",
+      "body": "보안 취약점이 확인된 원격지원 프로그램(RemoteHelp Agent, PC Care Lite)을 매장 PC에서 삭제해 주시기 바랍니다.\n삭제 완료 후 [제어판 > 프로그램 제거] 화면의 인증샷을 내일(12일) 18:00까지 본 단톡방에 회신해 주세요.\n미회신 매장은 12월 15일 방문 점검 대상이 되오니 기한 내 처리 부탁드립니다."
+    }
+  }
+}

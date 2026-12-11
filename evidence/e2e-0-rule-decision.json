@@ -1,0 +1,274 @@
+{
+  "run_id": "e2e-0-rule",
+  "generated_at": "2026-12-11T08:30:00+09:00",
+  "profile": {
+    "file": "A — 간결(체크리스트 3건)",
+    "max_items": 3,
+    "detail": "간결",
+    "include_quotes": false,
+    "categories": [
+      "스킨케어",
+      "선케어"
+    ],
+    "day_status": "근무"
+  },
+  "briefing_time": "08:30",
+  "shift": {
+    "person": "지원",
+    "role": "판매 직원",
+    "start": "09:30",
+    "end": "18:30",
+    "changed_from": {
+      "start": "10:00",
+      "end": "19:00"
+    },
+    "change_reason": "오전 재고 실사 인원 보강"
+  },
+  "judge": "rule",
+  "model": "rule",
+  "summary": {
+    "items": 5,
+    "selected": 3,
+    "deferred": 2,
+    "silenced": 4,
+    "approvals": 0,
+    "trace_records": {
+      "total": 30
+    }
+  },
+  "items": [
+    {
+      "event_id": "evt-2026-12-11-003",
+      "doc_id": "shift-2026-12-11",
+      "doc_type": "shift",
+      "title": "12/11(금) 근무표",
+      "decision": "today",
+      "priority": 1,
+      "reason": "내 시프트가 10:00→09:30 로 30분 앞당겨짐 — 출근·브리핑 시각을 다시 계산",
+      "evidence": [
+        {
+          "doc_id": "shift-2026-12-11",
+          "lines": "1"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "rule",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "09:30까지 출근",
+        "오전 재고 실사 동선에 맞춰 오픈 준비 순서 조정"
+      ],
+      "judged_by": "rule",
+      "urgency": 70,
+      "status": "selected",
+      "selection_note": ""
+    },
+    {
+      "event_id": "evt-2026-12-11-004",
+      "doc_id": "weather-2026-12-11",
+      "doc_type": "weather",
+      "title": "12/11 가상구 날씨",
+      "decision": "info",
+      "priority": 4,
+      "reason": "오후 15시부터 비·눈, 물류 1~2시간 지연 — 오늘 오후 CS 대비용 정보",
+      "evidence": [
+        {
+          "doc_id": "weather-2026-12-11",
+          "lines": "2"
+        },
+        {
+          "doc_id": "delivery-2026-12-11",
+          "lines": "1-3"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "rule",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "오후 2시 이후 배송 문의에는 '기상 상황에 따른 지연'으로 안내"
+      ],
+      "judged_by": "rule",
+      "urgency": 30,
+      "status": "deferred",
+      "selection_note": "표시 한도 3건 초과 — 간결 모드"
+    },
+    {
+      "event_id": "evt-2026-12-11-007",
+      "doc_id": "notice-1298",
+      "doc_type": "notice",
+      "title": "[교육] 1월 신규 입사자 온보딩 교육 안내",
+      "decision": "info",
+      "priority": 4,
+      "reason": "마감이 다음 달 이후(마감까지 약 35일) — 지금 행동 불필요, 정보만 보관",
+      "evidence": [
+        {
+          "doc_id": "notice-1298",
+          "lines": "3"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "rule",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [],
+      "judged_by": "rule",
+      "urgency": 20,
+      "status": "deferred",
+      "selection_note": "표시 한도 3건 초과 — 간결 모드"
+    },
+    {
+      "event_id": "evt-2026-12-11-001",
+      "doc_id": "notice-1302",
+      "doc_type": "notice",
+      "title": "[긴급] 매장 PC 원격지원 프로그램 삭제 요청",
+      "decision": "today",
+      "priority": 1,
+      "reason": "전사 긴급 공지, 마감까지 약 34시간 — 회신(인증샷)까지 필요해 오늘 처리",
+      "evidence": [
+        {
+          "doc_id": "notice-1302",
+          "lines": "3-6"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "rule",
+      "quotes": [],
+      "needs_external_action": true,
+      "external_kind": "notice_post",
+      "external_target": "매장 단톡방",
+      "action_steps": [
+        "매장 PC에서 대상 프로그램 삭제",
+        "제어판 화면 인증샷 촬영",
+        "공지 댓글로 회신"
+      ],
+      "judged_by": "rule",
+      "urgency": 90,
+      "status": "selected",
+      "selection_note": ""
+    },
+    {
+      "event_id": "evt-2026-12-11-002",
+      "doc_id": "handover-1209",
+      "doc_type": "handover",
+      "title": "12/10 야간 인수인계 (백서진 → 지원)",
+      "decision": "today",
+      "priority": 2,
+      "reason": "인수인계에서 내 담당(스킨케어, 선케어) 항목 h1, h2 — 오픈 전 처리 필요 — 담당 밖 미완료 1건은 참고만",
+      "evidence": [
+        {
+          "doc_id": "handover-1209",
+          "lines": "1-2"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "rule",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "선케어 진열대 테스터 3종 소진 — 오픈 전 교체 필요",
+        "스킨케어 미스트 행사 POP 2장 부족 — 행사대 옆에 보관 중"
+      ],
+      "judged_by": "rule",
+      "urgency": 40,
+      "status": "selected",
+      "selection_note": ""
+    }
+  ],
+  "deferred": [
+    {
+      "event_id": "evt-2026-12-11-004",
+      "doc_id": "weather-2026-12-11",
+      "doc_type": "weather",
+      "title": "12/11 가상구 날씨",
+      "decision": "info",
+      "priority": 4,
+      "reason": "오후 15시부터 비·눈, 물류 1~2시간 지연 — 오늘 오후 CS 대비용 정보",
+      "evidence": [
+        {
+          "doc_id": "weather-2026-12-11",
+          "lines": "2"
+        },
+        {
+          "doc_id": "delivery-2026-12-11",
+          "lines": "1-3"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "rule",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [
+        "오후 2시 이후 배송 문의에는 '기상 상황에 따른 지연'으로 안내"
+      ],
+      "judged_by": "rule",
+      "urgency": 30,
+      "status": "deferred",
+      "selection_note": "표시 한도 3건 초과 — 간결 모드"
+    },
+    {
+      "event_id": "evt-2026-12-11-007",
+      "doc_id": "notice-1298",
+      "doc_type": "notice",
+      "title": "[교육] 1월 신규 입사자 온보딩 교육 안내",
+      "decision": "info",
+      "priority": 4,
+      "reason": "마감이 다음 달 이후(마감까지 약 35일) — 지금 행동 불필요, 정보만 보관",
+      "evidence": [
+        {
+          "doc_id": "notice-1298",
+          "lines": "3"
+        }
+      ],
+      "evidence_verified": true,
+      "evidence_origin": "rule",
+      "quotes": [],
+      "needs_external_action": false,
+      "external_kind": "none",
+      "external_target": null,
+      "action_steps": [],
+      "judged_by": "rule",
+      "urgency": 20,
+      "status": "deferred",
+      "selection_note": "표시 한도 3건 초과 — 간결 모드"
+    }
+  ],
+  "silences": [
+    {
+      "event_id": "evt-2026-12-11-005",
+      "doc_id": "notice-1301",
+      "gate": "silence",
+      "reason": "중복 — notice-1275 와 같은 내용의 재공지(앞머리 꼬리표·공백 제외 후 동일). 이미 notice-1275 로 알림"
+    },
+    {
+      "event_id": "evt-2026-12-11-006",
+      "doc_id": "notice-1299",
+      "gate": "silence",
+      "reason": "다른 지점 문서 — store-c 대상(내 지점 store-b)"
+    },
+    {
+      "event_id": "evt-2026-12-11-008",
+      "doc_id": "handover-1210",
+      "gate": "silence",
+      "reason": "완료 — 인수인계 항목 2건이 모두 체크됨"
+    },
+    {
+      "event_id": "evt-2026-12-11-009",
+      "doc_id": "notice-1290",
+      "gate": "change",
+      "reason": "변화 없음 — notice-1290 rev2 는 이미 확인한 리비전(rev2)이고 원문도 rev2 그대로"
+    }
+  ],
+  "approvals": {}
+}

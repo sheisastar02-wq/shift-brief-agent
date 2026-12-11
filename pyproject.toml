@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "shift-brief"
+version = "0.1.0"
+description = "출근 전 3분 — 매장 오픈 판단 비서 (Deep Agents 기반 개인 에이전트)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "TAMI" }]
+dependencies = [
+  "deepagents==0.7.49",
+  "langchain>=1.6.0",
+  "langchain-google-genai>=4.6.0",
+  "pyyaml>=6.0",
+  "pydantic>=2.9",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+shift-brief = "agent.replay:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["agent"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

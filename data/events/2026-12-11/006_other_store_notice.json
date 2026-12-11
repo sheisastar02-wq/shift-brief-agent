@@ -1,0 +1,9 @@
+{
+  "event_id": "evt-2026-12-11-006",
+  "received_at": "2026-12-11T07:47:00+09:00",
+  "source": "store-notice",
+  "kind": "notice",
+  "ref": { "doc_id": "notice-1299", "revision": 1 },
+  "related": [],
+  "hint": "지점 공지에 새 글이 올라왔습니다."
+}

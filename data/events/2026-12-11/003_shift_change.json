@@ -1,0 +1,9 @@
+{
+  "event_id": "evt-2026-12-11-003",
+  "received_at": "2026-12-11T06:58:00+09:00",
+  "source": "shift-board",
+  "kind": "shift",
+  "ref": { "doc_id": "shift-2026-12-11", "revision": 3 },
+  "related": [],
+  "hint": "오늘 근무표가 수정되었습니다."
+}

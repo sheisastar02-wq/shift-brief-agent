@@ -1,0 +1,9 @@
+{
+  "event_id": "evt-2026-12-11-001",
+  "received_at": "2026-12-11T08:05:00+09:00",
+  "source": "store-notice",
+  "kind": "notice",
+  "ref": { "doc_id": "notice-1302", "revision": 2 },
+  "related": [],
+  "hint": "전사 공지 게시판에 새 글이 올라왔습니다."
+}

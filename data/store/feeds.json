@@ -1,0 +1,42 @@
+{
+  "_comment": "가상 기상·물류 피드. 실제 기상청·택배사 데이터가 아닙니다.",
+  "weather-2026-12-11": {
+    "doc_id": "weather-2026-12-11",
+    "doc_type": "weather",
+    "title": "12/11 가상구 날씨",
+    "author": "가상 기상 피드",
+    "posted_at": "2026-12-11T06:40:00+09:00",
+    "revision": 1,
+    "status": "issued",
+    "scope": "region",
+    "store_id": "store-b",
+    "deadline": null,
+    "target_group": null,
+    "lines": [
+      "오늘 최저 -2도, 최고 5도. 오전은 맑음.",
+      "오후 15시부터 비 또는 눈이 시작되어 21시까지 이어질 전망.",
+      "북서풍 4m/s, 체감온도는 오후에 1도까지 내려갑니다.",
+      "퇴근 시간대(18~19시) 강수가 집중될 가능성이 있습니다."
+    ],
+    "links": ["https://example.invalid/weather/2026-12-11"]
+  },
+  "delivery-2026-12-11": {
+    "doc_id": "delivery-2026-12-11",
+    "doc_type": "delivery",
+    "title": "12/11 물류 지연 알림",
+    "author": "물류 운영팀",
+    "posted_at": "2026-12-11T07:10:00+09:00",
+    "revision": 1,
+    "status": "issued",
+    "scope": "region",
+    "store_id": "store-b",
+    "deadline": null,
+    "target_group": null,
+    "lines": [
+      "오후 강수·도로 결빙으로 오늘 오후 2시 이후 출고분이 1~2시간 지연될 수 있습니다.",
+      "B지점 도착 예정 물류(오후 4시 슬롯)는 오후 5~6시로 조정될 수 있습니다.",
+      "고객 문의 시 '기상 상황에 따른 물류 지연'으로 안내해 주세요."
+    ],
+    "links": ["https://example.invalid/delivery/2026-12-11"]
+  }
+}
